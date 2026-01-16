@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "multimodal-hand-audio-control"
+version = "0.1.0"
+description = "Hand tracking with voice commands for gesture-based control"
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+license = { text = "MIT" }
+
+authors = [
+    { name = "John Barrera" }
+]
+
+dependencies = [
+    # --- Computer Vision / Hand Tracking ---
+    "mediapipe>=0.10.9",
+    "opencv-python>=4.9,<5.0",
+    "numpy>=1.26,<2.0",
+
+    # --- Audio input / Speech to Text ---
+    "sounddevice>=0.4.6",
+    "scipy>=1.11",
+
+    # --- NLP / Command parsing ---
+    "spacy>=3.7,<4.0",
+    "regex>=2023.12",
+
+    # --- Utilities ---
+    "pydantic>=2.5",
+    "loguru>=0.7",
+    
+
+    "soundfile>=0.12.1",
+    "openai-whisper",
+    "torch>=2.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "ipykernel",
+    "jupyterlab",
+    "black",
+    "ruff"
+]
+
+[tool.black]
+line-length = 88
+target-version = ["py311"]
+
+[tool.ruff]
+target-version = "py311"
+select = ["E", "F", "I"]
